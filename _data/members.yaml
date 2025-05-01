@@ -1,0 +1,12 @@
+- name: Farhad Nadi
+  title: Head of CITA
+  image: /assets/images/citalogo.png
+  url: /members/m1/
+  bio: Farhad is the principal investigator of the lab. His research focuses on Data science, IoT, and optimization.
+
+- name: Jane Smith
+  title: Postdoctoral Researcher
+  image: /assets/images/citalogo.png
+  url: /members/m2/
+  bio: Jane is a postdoctoral researcher studying genetics and evolution.
+

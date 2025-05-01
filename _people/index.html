@@ -1,0 +1,15 @@
+---
+layout: minimal
+title: People
+subtitle: 'News and updates'
+excerpt: Latest news
+og_image: /assets/img/site/banner-blog.png
+---
+{% for staff_member in site.staff_members %}
+  <h2>
+    <a href="{{ staff_member.url }}">
+      {{ staff_member.name }} - {{ staff_member.position }}
+    </a>
+  </h2>
+  <p>{{ staff_member.content | markdownify }}</p>
+{% endfor %}

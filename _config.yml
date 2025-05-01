@@ -9,13 +9,15 @@ remote_theme: dieghernan/chulapa
 # A. Site Settings /SEO options
 # Overall options for your site, would affect your site SEO
 # Default values are explained
+
+
 locale                  :     #default["en-US"] format language-TERRITORY , e.g fr, en-GB, es-MX, pt-BR
 title                   : CITA    #default["repository_name"]
 title_separator         :     #default [" | "]
 subtitle                : Centre for Innovation and Technology Adoption    #default [your-repository-tagline]  
 description             : Centre for Innovation and Technology Adoption  #default [your-repository-tagline]
-url                     :     #See baseurl - On Github Pages you may leave it blank - If you use CNAME use your domain
-baseurl                 : https://cita.unitar.my    #On Github Pages you may leave it blank. Have a look to: https://byparker.com/blog/2014/clearing-up-confusion-around-baseurl/
+url                     :  https://cita.unitar.my   #See baseurl - On Github Pages you may leave it blank - If you use CNAME use your domain
+baseurl                 :     #On Github Pages you may leave it blank. Have a look to: https://byparker.com/blog/2014/clearing-up-confusion-around-baseurl/
 repository              : pharhadnadi/citawebsite # Needs to be set (e.g. dieghernan/chulapa)
 words_per_minute        :     #default[200]
 timezone                :     #"Europe/Madrid ,see https://jekyllrb.com/docs/configuration/options/ and https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
@@ -24,9 +26,9 @@ timezone                :     #"Europe/Madrid ,see https://jekyllrb.com/docs/con
 og_image                :     #default[author.avatar (see below)] or [github-avatar]
 twitter_site            :     #Avoid @
 author:
-  name                  :  Your Name   # Name Surname Company
+  name                  :  UNITAR international university   # Name Surname Company
   avatar                :     # Try a square file. Info: Your github avatar on https://github.com/[USERNAME].png
-  location              :  "Madrid, Spain"   # New York, USA 
+  location              :  "Petaling Jaya, Malaysia"   # New York, USA 
 #  links:                
 #    - url:  #A link or email: https://twitter.com/jack, mail@example.com
 #      icon: # A Fontawesome 5 code: fab fa-twitter - see https://fontawesome.com/
@@ -97,31 +99,32 @@ comments:
 #   "brand" options would be set on the left side of your navbar
 #   "nav" would be set on the right side. Two-level nav links available
 navbar:
-  style     :  #default is the classical top navbar, set "fab" for a floating action button navbar or "dual"
+  style     : dual  #default is the classical top navbar, set "fab" for a floating action button navbar or "dual"
   expand    :  # At which device size expand the navbar menu. default[md] https://getbootstrap.com/docs/4.5/layout/overview/
   brand:
     title   :  Home # Title in navbar
     url     :  # default["url/baseurl"]
     img     :  # An small image, try 30x30px
   nav:
-  - title   : Blog # Label
-    url     : /blog/ # url	
-  - title   : Cheatsheets
-    url     : /cheatsheets
-  - title   : Extras
+#  - title   : Blog # Label
+#    url     : /blog/ # url	
+  - title   : members
+    url     : /members/
+#  - title : Publications
+ #   url   : /publications/
+  #- title : Projects
+   # url   : /projects/
+ # - title   : People
+ #   url     : /people/
+  - title   : Services
     child   :
-      - title : Tags
-        url   : /tags
-      - title : Categories
-        url   : /categories
-      - title : Archive
-        url   : /archive
-      - title : Current skin
-        url   : /current-skin
-  - title   : Docs
-    url     : https://dieghernan.github.io/chulapa/docs/01-install
-  - title   : Use this template
-    url     : https://github.com/dieghernan/chulapa-101/generate
+      - title : Overleaf
+        url   : http://175.140.165.158
+      - title : JupyterHUB
+        url   : http://175.140.165.158:3000
+
+#  - title   : Use this template
+ #   url     : https://github.com/dieghernan/chulapa-101/generate
 #  - title   : # Label submenu
 #    child:		
 #    - title: # Child label		
@@ -133,7 +136,7 @@ footer:
   links:
     - label : Repo on Github # Label
       icon  : fab fa-github # Fontawesome 5 icon
-      url   : https://github.com/dieghernan/chulapa-101 # A link or email: https://twitter.com/jack, mail@example.com
+      url   : https://github.com/pharhadnadi/citawebsite # A link or email: https://twitter.com/jack, mail@example.com
     - label: "RSS"
       icon: "fa fa-rss"
       url:  "./atom.xml"
@@ -146,11 +149,12 @@ googlefonts:
 
 # Theme and colors
 chulapa-skin: 
-  highlight     :  # default["default"]
-  skin         :  # Optional predefined skins
-  autothemer    :  true # Bool: Use autotheming
+#  highlight     :  # default["default"]
+
+  skin         : deeply # Optional predefined skins
+  autothemer    :  false #true # Bool: Use autotheming
   vars          :    
-    primary     : "lightskyblue" #default ["#007bff"] - Bootstrap blue
+   # primary     : "lightskyblue" #default ["#007bff"] - Bootstrap blue
     
 # D. Jekyll Defaults and collections: see https://jekyllrb.com/
 
@@ -161,9 +165,16 @@ paginator_maxnum: 3  #default[3] Custom: max of number to be displayed on the pa
 
 # Collections https://jekyllrb.com/docs/step-by-step/09-collections/
 collections:
-  cheatsheet:
+  publcations:
     output: true
-    permalink: /cheatsheets/:name
+  people:
+    #person: true
+    output: true
+    #permalink: /people/:name
+#    permalink: /:collection/:name
+  #cheatsheet:
+   # output: true
+    #permalink: /cheatsheets/:name
 collections_dir     : 
 permalink           : /:year:month:day_:title/
 
@@ -174,8 +185,8 @@ defaults:
     scope:
       path: ""
     values:
-      layout: "default"
-      header_type: "base"
+ #     layout: "default"
+  #    header_type: "base"
       include_on_search   : false
       cloudtag_url        : /tags #This is where the link on tags would redirect
       cloudcategory_url   : /categories #This is where the link on categories would redirect
@@ -202,7 +213,7 @@ defaults:
   -
     scope:
       path: ""
-      type: "cheatsheet"
+      type: "people"
     values:
       header_type       : "hero"
       show_bottomnavs   : true
@@ -210,8 +221,8 @@ defaults:
       include_on_search : true
       show_breadcrumb   : true
       breadcrumb_list   :
-        - label: Cheatsheets
-          url: /cheatsheets
+        - label: Person
+          url: /people/
 
 
 # XX. Other settings - no need to modify
