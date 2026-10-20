@@ -1,0 +1,44 @@
+# CITA projects – shown in the "Projects" section of the home page.
+#
+# status:   ongoing | completed   (required – decides the group)
+# stage:    short badge, e.g. "Adopted · In use" (optional)
+# title:    project name           (required)
+# description: 1–3 sentences       (required)
+# period:   e.g. "2025 – present" or "2023 – 2024"
+# lead:     project lead
+# partners: partner organisations
+# tags:     [keyword, keyword]
+# image:    /assets/img/projects/<file>.jpg   (optional cover image)
+# url:      link to a news post or external page (optional)
+#
+# Example (copy, remove the leading "# ", and fill in):
+#
+# - title: Smart Campus IoT Platform
+#   status: ongoing
+#   period: 2025 – present
+#   lead: Dr. Farhad Nadi
+#   partners: The ACCESS Group
+#   description: Sensor network and dashboard for monitoring energy use across the campus.
+#   tags: [IoT, Data Science]
+#   image: /assets/img/projects/smart-campus.jpg
+#   url: https://cita.unitar.my/laurel
+
+- id: laurel
+  title: Laurel
+  status: ongoing
+  stage: Adopted · In use
+  period: January 2026 – present
+  lead: Assoc Prof. Dr. Farhad Nadi
+  description: Adopted and in everyday use. Phase 2, which adds new features to the live system, is now in development.
+  url: https://cita.unitar.my/laurel
+- id: international-conference-on-date-science-and-emerging-techno
+  title: International Conference on Date Science and Emerging Technologies (DaSET)
+  status: ongoing
+  stage: Adopted
+  lead: Professor Dr. Yap Bee Wah
+  description: 'Started in 2022, the International Conference on Data Science and Emerging Technologies (DaSET) is now in its fifth successful year. The conference has always shared its important research papers through Springer, a well-known publisher, in the "Lecture Notes on Data Engineering and Communications Technologies" series. The DaSET2025 proceeding was published and is accessible here: https://link.springer.com/book/10.1007/978-3-032-23407-0, and you can find the papers from past years at https://link.springer.com/conference/daset.'
+  tags:
+  - Conference
+  - DaSET
+  image: /assets/img/projects/international-conference-on-date-science-and-emerging-techno-202610201049.jpg
+  url: https://daset.org/
