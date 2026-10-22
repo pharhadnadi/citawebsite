@@ -4,7 +4,7 @@ name: Assoc Prof. Dr. Farhad Nadi
 position: Head
 group: Head of CITA
 sortid: 1
-photo: /assets/images/farhad-nadi-202610220909.webp
+photo: /assets/images/farhad-nadi-202610220957.webp
 email: farhad.nadi@unitar.my
 website: https://cita.unitar.my
 bio: 'Dr. Farhad Nadi is an Assciate Professor in Computer Science. His work explores data science, optimization, and IoT.
