@@ -1,0 +1,26 @@
+---
+layout: default
+title: News
+permalink: /news/
+---
+{%- assign posts = site.posts | where_exp: "p", "p.categories contains 'cita' or p.categories contains 'news' or p.categories contains 'tutorial'" -%}
+<header class="page-head">
+  <span class="tag">04 · News</span>
+  <h1>All <span class="grad">signals</span></h1>
+  <p>CITA announcements, technology news and tutorials.</p>
+</header>
+<div class="filters" role="group" aria-label="Filter news">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="cita" aria-pressed="false">CITA News</button>
+  <button type="button" data-f="news" aria-pressed="false">General News</button>
+  <button type="button" data-f="tutorial" aria-pressed="false">Tutorials</button>
+</div>
+{%- if posts.size > 0 %}
+<div class="cards news">
+  {%- for post in posts %}
+  {% include story-card.html post=post excerpt=true %}
+  {%- endfor %}
+</div>
+{%- else %}
+<p class="empty-note">News is coming soon.</p>
+{%- endif %}

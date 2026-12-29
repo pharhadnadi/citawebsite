@@ -1,0 +1,21 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- assign page_title = page.title | default: page.name -%}
+<title>{% if page_title and page.url != "/" %}{{ page_title | strip_html }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.subtitle }}{% endif %}</title>
+{%- assign desc = page.excerpt | default: page.bio | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+<meta name="description" content="{{ desc | escape }}">
+<meta name="theme-color" content="#04050a">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page_title | default: site.title | strip_html | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{%- assign og = page.image | default: page.photo -%}
+{%- if og %}
+<meta property="og:image" content="{{ og | absolute_url }}">
+{%- endif %}
+<link rel="icon" href="{{ '/assets/images/cita-mark.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/cita.css' | relative_url }}?v={{ site.time | date: '%s' }}">

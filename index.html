@@ -1,0 +1,134 @@
+---
+layout: default
+home: true
+title: Centre for Innovation and Technology Adoption
+---
+{%- comment -%}
+  Home page. People, projects and news all come from the site's data (_members, _advisors,
+  _data/projects.yml, _posts), so the Telegram bot can change them without touching this file.
+{%- endcomment -%}
+
+{%- comment -%} Research areas: every member's interests, de-duplicated ignoring case. {%- endcomment -%}
+{%- assign area_keys = "" | split: "" -%}
+{%- assign areas = "" | split: "" -%}
+{%- for m in site.members -%}
+  {%- for a in m.research_interests -%}
+    {%- assign k = a | strip | downcase -%}
+    {%- unless k == "" or area_keys contains k -%}
+      {%- assign area_keys = area_keys | push: k -%}
+      {%- assign areas = areas | push: a -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- comment -%} Industry partners named in "Driving innovation": advisors' organisations outside UNITAR. {%- endcomment -%}
+{%- assign orgs = "" | split: "" -%}
+{%- assign board = site.advisors | where_exp: "a", "a.group != 'Patron'" | sort: "sortid", "last" -%}
+{%- for a in board -%}
+  {%- if a.organisation and a.organisation contains "UNITAR" -%}{%- continue -%}{%- endif -%}
+  {%- if a.organisation -%}{%- unless orgs contains a.organisation -%}{%- assign orgs = orgs | push: a.organisation -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}
+
+{%- assign news_posts = site.posts | where_exp: "p", "p.categories contains 'cita' or p.categories contains 'news' or p.categories contains 'tutorial'" -%}
+
+<section class="hero bleed" id="top">
+  <div class="fallback"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="tag">UNITAR International University</span>
+    <p class="fullname"><span class="acro" aria-hidden="true">CITA</span><span class="words"><span style="--k:0"><b>C</b>entre</span> for <span style="--k:1"><b>I</b>nnovation</span> and <span style="--k:2"><b>T</b>echnology</span> <span style="--k:3"><b>A</b>doption</span></span></p>
+    <h1>Innovation<br><span class="arrow">▸</span><span class="grad">Adoption</span></h1>
+    <p class="lede">CITA turns applied research in AI, data science and IoT into technology that industry and society actually use.</p>
+    <div class="ctas">
+      <a class="btn glow" href="#work">Explore CITA <span aria-hidden="true">▸</span></a>
+      <a class="btn" href="#contact">Partner with us</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><i></i>Scroll</div>
+  </div>
+</section>
+
+{%- if areas.size > 0 %}
+{%- capture tick %}{% for a in areas %}<span>{{ a }}</span>{% endfor %}{% endcapture %}
+<div class="ticker bleed" aria-label="Research areas"><div class="row">{{ tick }}{{ tick | replace: "<span>", '<span class="dup" aria-hidden="true">' }}</div></div>
+{%- endif %}
+
+<main class="wrap" id="main">
+
+<section class="section gridbg" id="work">
+  <div class="head rise">
+    <span class="tag">01 · What we do</span>
+    <h2>From the lab <span class="grad">to the real world</span></h2>
+    <p>A multidisciplinary team and an industry advisory board, working on one question: how does new technology actually get adopted?</p>
+  </div>
+  <div class="caps">
+    <article class="panel cap rise">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 14h9"/></svg></div>
+      <h3>Applied research</h3>
+      <p>Real-world problems tackled across disciplines, from machine learning and NLP to statistics and optimisation.</p>
+    </article>
+    <article class="panel cap rise">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.7 6M7.3 13l9.4 5"/></svg></div>
+      <h3>Technology transfer</h3>
+      <p>Moving what works out of the lab and into the hands of industry and society, with partners from day one.</p>
+    </article>
+    <article class="panel cap rise">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M4.9 4.9l2.1 2.1M2 12h3M19 12h3M17 7l2.1-2.1"/><path d="M9 18h6M10 21h4"/><path d="M12 7a5 5 0 0 0-3 9h6a5 5 0 0 0-3-9z"/></svg></div>
+      <h3>Driving innovation</h3>
+      <p>{% if orgs.size > 1 %}Guided by advisors from {{ orgs | array_to_sentence_string }}, we{% else %}Guided by our industry advisory board, we{% endif %} build an ecosystem where new ideas can thrive.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="projects" style="padding-top: 0;">
+  <div class="head rise">
+    <span class="tag">02 · Projects</span>
+    <h2>What we’re <span class="grad">building</span></h2>
+  </div>
+  {% include projects.html %}
+
+  <div class="numbers" style="margin-top: 14px;">
+    <div class="panel num rise"><b class="grad" data-count="{{ site.members.size }}">{{ site.members.size }}</b><span>Researchers</span></div>
+    <div class="panel num rise"><b class="grad" data-count="{{ site.advisors.size }}">{{ site.advisors.size }}</b><span>Patron &amp; advisors</span></div>
+    <div class="panel num rise"><b class="grad" data-count="{{ areas.size }}">{{ areas.size }}</b><span>Research areas</span></div>
+  </div>
+</section>
+
+<section class="section gridbg" id="people" style="padding-top: 0;">
+  <div class="head rise">
+    <span class="tag">03 · People</span>
+    <h2>The minds <span class="grad">behind CITA</span></h2>
+  </div>
+  {% include people.html %}
+</section>
+
+<section class="section" id="news" style="padding-top: 0;">
+  <div class="head rise">
+    <span class="tag">04 · News</span>
+    <h2>Latest <span class="grad">signals</span></h2>
+  </div>
+  {%- if news_posts.size > 0 %}
+  <div class="cards news">
+    {%- for post in news_posts limit: 3 %}
+    {% include story-card.html post=post %}
+    {%- endfor %}
+  </div>
+  <div style="display: flex; justify-content: center; margin-top: 22px;">
+    <a class="btn" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">▸</span></a>
+  </div>
+  {%- else %}
+  <p class="empty-note">News is coming soon.</p>
+  {%- endif %}
+</section>
+
+<section class="panel cta rise" id="contact">
+  <div class="cta-glow"></div>
+  <span class="tag">05 · Contact</span>
+  <h2>Let’s build <span class="grad">what’s next</span></h2>
+  <p>Industry partners, public agencies and researchers: bring us a problem worth solving, and we’ll take it from idea to adoption together.</p>
+  {%- if site.cita.contact_email %}
+  <div class="mail"><code id="email">{{ site.cita.contact_email }}</code><button class="btn glow" id="copy" type="button">Copy email</button></div>
+  {%- endif %}
+</section>
+
+{% include footer.html %}
+</main>

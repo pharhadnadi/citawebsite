@@ -1,0 +1,30 @@
+{%- comment -%} Top bar + full-screen menu for phones. Links point at the home page sections. {%- endcomment -%}
+{%- assign home = '/' | relative_url -%}
+<header class="topbar bleed">
+  <a class="brand" href="{{ home }}" aria-label="CITA home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c1)"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="none" stroke="url(#lg)" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><circle cx="16" cy="3" r="2" style="fill:var(--c1)"/><circle cx="27.3" cy="22.5" r="2" style="fill:var(--c2)"/><circle cx="4.7" cy="22.5" r="2" style="fill:var(--c3)"/></svg>
+    CITA
+    <span class="brand-full">Centre for Innovation<br>and Technology Adoption</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="{{ home }}#work">What we do</a>
+    <a href="{{ home }}#projects">Projects</a>
+    <a href="{{ home }}#people">People</a>
+    <a href="{{ '/news/' | relative_url }}">News</a>
+    <a href="{{ home }}#contact">Contact</a>
+  </nav>
+  <button class="icon-btn" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-top"><span class="tag">Menu</span>
+    <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <a href="{{ home }}#work">What we do <span>01</span></a>
+  <a href="{{ home }}#projects">Projects <span>02</span></a>
+  <a href="{{ home }}#people">People <span>03</span></a>
+  <a href="{{ '/news/' | relative_url }}">News <span>04</span></a>
+  <a href="{{ home }}#contact">Contact <span>05</span></a>
+</div>

@@ -1,0 +1,59 @@
+# Host nginx for cita.unitar.my  (live copy: /etc/nginx/sites-enabled/nginxcita.unitar.my)
+#   /          -> CITA website (docker compose "web", port 4000)
+#   /laurel/   -> Laurel (separate service, port 8000)
+# After editing:  sudo nginx -t && sudo systemctl reload nginx   (reload = no downtime)
+
+server {
+    listen 443 ssl;
+    server_name cita.unitar.my;
+
+    ssl_certificate /etc/wildcerts/wildcard_unitar_my.cer;
+    ssl_certificate_key /etc/wildcerts/wildcard_unitar_my.key;
+
+    # Optional but recommended SSL settings
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    # CITA website
+    location / {
+        proxy_pass http://127.0.0.1:4000; # The Docker container
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Fixes the "requires refresh" issue by disabling buffering
+        proxy_buffering off;
+    }
+
+    # Laurel. The website links to /laurel (no slash); without this it would hit the
+    # CITA website and show "page not found".
+    location = /laurel {
+        return 301 /laurel/;
+    }
+
+    # ^~ : nothing else may catch Laurel's files (e.g. a future rule for images or CSS).
+    location ^~ /laurel/ {
+        gzip off;
+        proxy_pass         http://127.0.0.1:8000/;   # trailing / : Laurel sees "/", not "/laurel/"
+        proxy_http_version 1.1;
+        proxy_set_header   Connection "";
+
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_set_header   X-Forwarded-Host $host;
+        proxy_set_header   X-Forwarded-Prefix /laurel;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+
+        # Long answers (e.g. AI responses) are not cut off after nginx's default 60 s.
+        proxy_read_timeout 300s;
+    }
+}
+
+# Redirect HTTP to HTTPS
+server {
+    listen 80;
+    server_name cita.unitar.my;
+    return 301 https://$host$request_uri;
+}

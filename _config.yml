@@ -16,8 +16,8 @@ title                   : CITA    #default["repository_name"]
 title_separator         :     #default [" | "]
 subtitle                : Centre for Innovation and Technology Adoption    #default [your-repository-tagline]  
 description             : Centre for Innovation and Technology Adoption  #default [your-repository-tagline]
-url                     :  https://cita.unitar.my   #See baseurl - On Github Pages you may leave it blank - If you use CNAME use your domain
-baseurl                 :     #On Github Pages you may leave it blank. Have a look to: https://byparker.com/blog/2014/clearing-up-confusion-around-baseurl/
+url                     : https://cita.unitar.my   #See baseurl - On Github Pages you may leave it blank - If you use CNAME use your domain
+baseurl                 :      #On Github Pages you may leave it blank. Have a look to: https://byparker.com/blog/2014/clearing-up-confusion-around-baseurl/
 repository              : pharhadnadi/citawebsite # Needs to be set (e.g. dieghernan/chulapa)
 words_per_minute        :     #default[200]
 timezone                :     #"Europe/Madrid ,see https://jekyllrb.com/docs/configuration/options/ and https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
@@ -108,20 +108,18 @@ navbar:
   nav:
 #  - title   : Blog # Label
 #    url     : /blog/ # url	
-  - title   : members
-    url     : /members/
+#  - title   : memberszz
+#    url     : /memberszz/
+  - title: Team
+    url: /team/
+  - title: Patron & Advisors
+    url: /advisors/
 #  - title : Publications
  #   url   : /publications/
   #- title : Projects
    # url   : /projects/
  # - title   : People
  #   url     : /people/
-  - title   : Services
-    child   :
-      - title : Overleaf
-        url   : http://175.140.165.158
-      - title : JupyterHUB
-        url   : http://175.140.165.158:3000
 
 #  - title   : Use this template
  #   url     : https://github.com/dieghernan/chulapa-101/generate
@@ -146,15 +144,20 @@ footer:
 # Google Fonts https://fonts.google.com/, add as many as you need
 googlefonts:
  # - url : # 'https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap'
+   - url : https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Spice&family=Doto:wght@100..900&family=Jaro:opsz@6..72&family=Protest+Revolution&family=Roboto:ital,wght@0,100..900;1,100..900&family=SUSE:wght@100..800&family=Sixtyfour+Convergence&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
+   - url : https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap
 
 # Theme and colors
 chulapa-skin: 
 #  highlight     :  # default["default"]
 
   skin         : deeply # Optional predefined skins
-  autothemer    :  false #true # Bool: Use autotheming
+  autothemer    :  true #true # Bool: Use autotheming
   vars          :    
-   # primary     : "lightskyblue" #default ["#007bff"] - Bootstrap blue
+    primary     : "#dae8e7" # lightskyblue" #default ["#007bff"] - Bootstrap blue
+    #body-bg: "#000"
+    #body-color: "#111"
+    font-family-base: "Roboto"
     
 # D. Jekyll Defaults and collections: see https://jekyllrb.com/
 
@@ -165,6 +168,12 @@ paginator_maxnum: 3  #default[3] Custom: max of number to be displayed on the pa
 
 # Collections https://jekyllrb.com/docs/step-by-step/09-collections/
 collections:
+  members:
+    output: true
+    permalink: /members/:name/
+  advisors:
+    output: true
+    permalink: /advisors/:name/
   publcations:
     output: true
   people:
@@ -185,7 +194,7 @@ defaults:
     scope:
       path: ""
     values:
- #     layout: "default"
+      layout: "default"
   #    header_type: "base"
       include_on_search   : false
       cloudtag_url        : /tags #This is where the link on tags would redirect
@@ -195,6 +204,7 @@ defaults:
       path: ""
       type: "posts"
     values:
+      layout            : "post"
       header_type       : "post"
       include_on_search : true
       include_on_feed   : true
@@ -244,7 +254,19 @@ exclude:
   - LICENSE
   - README.md
   - Gemfile
+  - Gemfile.lock
   - vendor
+  - tools
+  - citawebsite          # old nested copy of the site
+  - dockerfile
+  - docker-compose.yaml
+  - nginx.conf
+  - nginxcita.unitar.my
+  - fix-permissions.sh
+  - setup-bot-env.sh
+  - release-site.sh
+  - "*.bak*"
+  - "**/*.bak*"
 
 include:
  - _pages
@@ -281,3 +303,7 @@ sass:
     - function-units
     - color-functions
     - abs-percent
+
+# CITA site settings used by the new design
+cita:
+  contact_email: farhad.nadi@unitar.my   # shown in the Contact section; change to a general CITA address when there is one

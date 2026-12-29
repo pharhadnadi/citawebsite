@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ page.name }}</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="member-profile">
+    <div class="header">
+      <img src="{{ page.photo }}" alt="{{ page.name }}" class="profile-pic">
+      <div class="basic-info">
+        <h1>{{ page.name }}</h1>
+        <p><strong>Position:</strong> {{ page.position }}</p>
+        <p><strong>Email:</strong> <a href="mailto:{{ page.email }}">{{ page.email }}</a></p>
+        {% if page.website %}
+          <p><strong>Website:</strong> <a href="{{ page.website }}">{{ page.website }}</a></p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="bio">
+      <h2>Bio</h2>
+      <p>{{ page.bio }}</p>
+    </div>
+
+    <div class="research">
+      <h2>Research Interests</h2>
+      <ul>
+        {% for topic in page.research_interests %}
+          <li>{{ topic }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="projects">
+      <h2>Projects</h2>
+      <ul>
+        {% for project in page.projects %}
+          <li>
+            <strong>{{ project.title }}</strong> - {{ project.description }}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="publications">
+      <h2>Publications</h2>
+      <ol>
+        {% for pub in page.publications %}
+          <li>{{ pub }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

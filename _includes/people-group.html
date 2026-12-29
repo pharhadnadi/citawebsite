@@ -1,0 +1,33 @@
+{%- comment -%}
+  A row of person cards that works for any number of people. All cards are the same size;
+  rows are balanced (7 people on a 6-column screen → 4 + 3) and long groups fold after
+  3 rows on phones (2 columns), 3 rows on tablets (3) or 2 rows on desktop (6) behind "Show all".
+  include.items = people (already sorted), include.noun = "people" / "advisors" …
+{%- endcomment -%}
+{%- assign items = include.items -%}
+{%- assign n = items | size -%}
+{%- if n > 0 -%}
+  {%- assign style = "" -%}{%- assign folds = "" -%}
+  {%- for cols in (2..6) -%}
+    {%- unless cols == 2 or cols == 3 or cols == 6 -%}{%- continue -%}{%- endunless -%}
+    {%- assign fold = cols | times: 3 -%}{%- if cols == 6 -%}{%- assign fold = 12 -%}{%- endif -%}
+    {%- if n > fold -%}
+      {%- assign per = cols -%}
+      {%- assign folds = folds | append: " c" | append: cols -%}
+    {%- else -%}
+      {%- assign rows = n | plus: cols | minus: 1 | divided_by: cols -%}
+      {%- assign per = n | plus: rows | minus: 1 | divided_by: rows -%}
+    {%- endif -%}
+    {%- assign style = style | append: "--p" | append: cols | append: ":" | append: per | append: ";" -%}
+  {%- endfor -%}
+<div class="group" style="{{ style }}">
+  <div class="people{{ folds }}">
+    {%- for p in items %}
+    {% include person-card.html p=p %}
+    {%- endfor %}
+  </div>
+  {%- if folds != "" %}
+  <button class="btn more" type="button">Show all {{ n }} {{ include.noun | default: "people" }}</button>
+  {%- endif %}
+</div>
+{%- endif -%}

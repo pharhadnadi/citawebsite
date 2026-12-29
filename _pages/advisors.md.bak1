@@ -1,0 +1,84 @@
+---
+layout: page
+title: Patrons & Advisors
+permalink: /advisors/
+---
+
+<style>
+.advisor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+.advisor-card {
+  text-align: center;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1rem;
+  transition: box-shadow 0.3s ease;
+}
+.advisor-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.advisor-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+.advisor-logo {
+  margin-top: 0.5rem;
+  height: 60px;
+  max-width: 200px;
+  object-fit: contain;
+}
+.advisor-name {
+  font-weight: 900;
+  margin: 0.5rem 0 0.25rem;
+}
+.advisor-position {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 900px) {
+  .advisor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+{% assign group_order = "Patron,patron,advisor,Advisor,Scientific Advisory Board,Technical Advisors" | split: "," %}
+
+{% for group_name in group_order %}
+  {% assign group_items = site.advisors | where: "group", group_name | sort: 'sortid' %}
+  {% if group_items.size > 0 %}
+  <h2>{{ group_name }}</h2>
+  <div class="advisor-grid">
+    {% for advisor in group_items %}
+      <div class="advisor-card">
+        {% if advisor.website %}
+        <a href="{{ advisor.url }}"  style="text-decoration: none; color: inherit;">
+        {% endif %}
+
+          {% if advisor.photo %}
+            <img class="advisor-photo" src="{{ advisor.photo }}" alt="{{ advisor.name }}">
+          {% endif %}
+          <div class="advisor-name">{{ advisor.name }}</div>
+          <div class="advisor-position">{{ advisor.position }}</div>
+
+          {% if advisor.logo %}
+            <img class="advisor-logo" src="{{ advisor.logo }}" alt="Logo">
+          {% endif %}
+
+        {% if advisor.website %}
+        </a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endfor %}

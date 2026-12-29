@@ -1,0 +1,89 @@
+const canvas = document.getElementById('dotCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const mouse = { x: -100, y: -100, radius: 150, active: false };
+
+window.addEventListener('mousemove', (e) => {
+    mouse.x = e.x;
+    mouse.y = e.y;
+    mouse.active = true;
+});
+
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.baseX = x;
+        this.baseY = y;
+        this.vx = 0; // Velocity X
+        this.vy = 0; // Velocity Y
+        this.friction = 0.95;
+        this.spring = 0.05;
+        this.color = 200; // Starting HSL hue
+    }
+
+    update() {
+        let dx = mouse.x - this.x;
+        let dy = mouse.y - this.y;
+        let distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance < mouse.radius && mouse.active) {
+            // "Vortex" math: Pull inward but apply a perpendicular force to rotate
+            let angle = Math.atan2(dy, dx);
+            let force = (mouse.radius - distance) / mouse.radius;
+            
+            this.vx += Math.cos(angle + 1.5) * force * 5; // The +1.5 creates the swirl
+            this.vy += Math.sin(angle + 1.5) * force * 5;
+            this.color = 200 + (force * 100); // Change color based on proximity
+        }
+
+        // Spring back to home position
+        let homeDx = this.baseX - this.x;
+        let homeDy = this.baseY - this.y;
+        this.vx += homeDx * this.spring;
+        this.vy += homeDy * this.spring;
+
+        // Apply friction and move
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.x += this.vx;
+        this.y += this.vy;
+    }
+
+    draw() {
+        // Size scales slightly with velocity
+        let speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+        ctx.fillStyle = `hsl(${this.color}, 70%, 60%)`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 1 + speed * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function init() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    particles = [];
+    const gap = 25;
+    for (let y = 0; y < canvas.height; y += gap) {
+        for (let x = 0; x < canvas.width; x += gap) {
+            particles.push(new Particle(x, y));
+        }
+    }
+}
+
+function animate() {
+    // INNOVATION: Semi-transparent clear creates motion trails
+    ctx.fillStyle = 'rgba(10, 10, 15, 0.15)'; 
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', init);
+init();
+animate();

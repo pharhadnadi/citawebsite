@@ -1,0 +1,8 @@
+<footer class="foot">
+  <span>© {{ site.time | date: "%Y" }} CITA, Centre for Innovation and Technology Adoption · UNITAR International University, Petaling Jaya</span>
+  <nav aria-label="Footer">
+    <a href="{{ '/news/' | relative_url }}">News</a>
+    {%- if site.cita.contact_email %}<a href="mailto:{{ site.cita.contact_email }}">Email</a>{% endif %}
+    <a href="#">Back to top ↑</a>
+  </nav>
+</footer>

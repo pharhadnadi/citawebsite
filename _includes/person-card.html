@@ -1,0 +1,26 @@
+{%- comment -%}
+  One person card. include.p = a member or advisor document.
+  Role line: Head → "Head of CITA"; Patron → "Patron · <position>"; advisors → organisation;
+  members → position (+ organisation for external fellows).
+  A logo (advisors' companies) sits on a small light plate at the foot of the portrait.
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- if p.collection == "advisors" -%}
+  {%- if p.group == "Patron" -%}{%- capture role -%}Patron{% if p.position %} · {{ p.position }}{% endif %}{%- endcapture -%}
+  {%- else -%}{%- assign role = p.organisation | default: p.position -%}{%- endif -%}
+{%- else -%}
+  {%- if p.position == "Head" -%}{%- assign role = "Head of CITA" -%}
+  {%- else -%}{%- capture role -%}{{ p.position | default: "Member" }}{% if p.organisation %} · {{ p.organisation }}{% endif %}{%- endcapture -%}{%- endif -%}
+{%- endif -%}
+{%- assign shown = p.short_name | default: p.name -%}
+<a class="panel person" href="{{ p.url | relative_url }}" title="{{ p.name | escape }}">
+  <div class="portrait">
+    {%- if p.photo %}
+    <img src="{{ p.photo | relative_url }}" alt="{{ p.name | escape }}" width="600" height="600" loading="lazy" decoding="async">
+    {%- endif %}
+    {%- if p.logo %}
+    <span class="org-logo"><img src="{{ p.logo | relative_url }}" alt="{{ p.organisation | default: 'Organisation' | escape }}" loading="lazy" decoding="async"></span>
+    {%- endif %}
+  </div>
+  <div class="meta"><span class="role">{{ role }}</span><h4>{{ shown }}</h4></div>
+</a>

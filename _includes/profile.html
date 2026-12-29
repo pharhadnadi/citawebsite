@@ -1,0 +1,85 @@
+{%- comment -%} Profile page for a member or advisor (the page itself is the person). {%- endcomment -%}
+{%- assign p = page -%}
+{%- if p.collection == "advisors" -%}
+  {%- if p.group == "Patron" -%}{%- capture role -%}Patron{% if p.position %} · {{ p.position }}{% endif %}{%- endcapture -%}
+  {%- else -%}{%- capture role -%}{{ p.position | default: "Advisor" }}{% if p.organisation %} · {{ p.organisation }}{% endif %}{%- endcapture -%}{%- endif -%}
+{%- else -%}
+  {%- if p.position == "Head" -%}{%- assign role = "Head of CITA" -%}
+  {%- else -%}{%- capture role -%}{{ p.position | default: "Member" }}{% if p.organisation %} · {{ p.organisation }}{% endif %}{%- endcapture -%}{%- endif -%}
+{%- endif -%}
+{%- assign pubs = p.publications | compact -%}
+{%- assign interests = p.research_interests | compact -%}
+
+{%- comment -%} Everyone in the same order as the people section, for the previous / next links. {%- endcomment -%}
+{%- assign heads = site.members | where: "position", "Head" | sort: "sortid", "last" -%}
+{%- assign members = site.members | where_exp: "m", "m.position != 'Head' and m.position != 'Research Fellow'" | sort: "sortid", "last" -%}
+{%- assign fellows = site.members | where: "position", "Research Fellow" | sort: "sortid", "last" -%}
+{%- assign patrons = site.advisors | where: "group", "Patron" | sort: "sortid", "last" -%}
+{%- assign advisors = site.advisors | where_exp: "a", "a.group != 'Patron'" | sort: "sortid", "last" -%}
+{%- assign everyone = patrons | concat: advisors | concat: heads | concat: members | concat: fellows -%}
+{%- assign here = -1 -%}
+{%- for x in everyone -%}{%- if x.url == p.url -%}{%- assign here = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+
+<div class="profile">
+  <a class="back" href="{{ '/#people' | relative_url }}">← All people</a>
+
+  <header class="panel profile-hero">
+    <div class="portrait">{% if p.photo %}<img src="{{ p.photo | relative_url }}" alt="{{ p.name | escape }}" width="600" height="600">{% endif %}</div>
+    <div class="who">
+      <span class="role">{{ role }}</span>
+      <h1>{{ p.name }}</h1>
+      {%- if p.email or p.website %}
+      <div class="links">
+        {%- if p.email %}<a class="btn" href="mailto:{{ p.email }}">✉ {{ p.email }}</a>{% endif %}
+        {%- if p.website %}<a class="btn" href="{{ p.website }}" target="_blank" rel="noopener">Website ↗</a>{% endif %}
+      </div>
+      {%- endif %}
+      {%- if pubs.size > 0 or interests.size > 0 or p.logo %}
+      <div class="facts">
+        {%- if pubs.size > 0 %}<div><b>{{ pubs.size }}</b><span>Selected<br>publications</span></div>{% endif %}
+        {%- if interests.size > 0 %}<div><b>{{ interests.size }}</b><span>Research<br>areas</span></div>{% endif %}
+        {%- if p.logo %}<div class="logo"><img src="{{ p.logo | relative_url }}" alt="{{ p.organisation | default: 'Organisation' | escape }} logo"></div>{% endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="profile-body">
+    <div class="main">
+      {%- if p.bio %}
+      <section><h2>Biography</h2><div class="prose bio">{{ p.bio | markdownify }}</div></section>
+      {%- endif %}
+      {%- if content.size > 1 %}
+      <section class="prose">{{ content }}</section>
+      {%- endif %}
+      {%- if pubs.size > 0 %}
+      <section><h2>Selected publications</h2><ol class="pubs">{% for pub in pubs %}<li>{{ pub | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ol></section>
+      {%- endif %}
+    </div>
+    {%- if interests.size > 0 %}
+    <aside class="side">
+      <div class="aside-card">
+        <span class="tag">Research interests</span>
+        <ul class="interests">{% for i in interests %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+    </aside>
+    {%- endif %}
+  </div>
+
+  {%- if here >= 0 and everyone.size > 1 %}
+  {%- assign last = everyone.size | minus: 1 -%}
+  {%- if here == 0 %}{% assign pi = last %}{% else %}{% assign pi = here | minus: 1 %}{% endif -%}
+  {%- if here == last %}{% assign ni = 0 %}{% else %}{% assign ni = here | plus: 1 %}{% endif -%}
+  {%- assign prev = everyone[pi] -%}{%- assign next = everyone[ni] -%}
+  <nav class="pager people-pager" aria-label="More people">
+    <a class="panel prev" href="{{ prev.url | relative_url }}">
+      {%- if prev.photo %}<img src="{{ prev.photo | relative_url }}" alt="" loading="lazy">{% endif %}
+      <span><span class="tag">← Previous</span><b>{{ prev.short_name | default: prev.name }}</b></span>
+    </a>
+    <a class="panel next" href="{{ next.url | relative_url }}">
+      <span><span class="tag">Next →</span><b>{{ next.short_name | default: next.name }}</b></span>
+      {%- if next.photo %}<img src="{{ next.photo | relative_url }}" alt="" loading="lazy">{% endif %}
+    </a>
+  </nav>
+  {%- endif %}
+</div>

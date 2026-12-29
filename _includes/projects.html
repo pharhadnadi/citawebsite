@@ -1,0 +1,53 @@
+{%- comment -%}
+  Projects from _data/projects.yml (editable from the Telegram bot), as one grid of compact
+  cards: in-progress first, then completed. Long descriptions are cut to three lines with a
+  "More" button (cita.js), so a card never takes over the page.
+{%- endcomment -%}
+{%- assign ongoing = site.data.projects | where: "status", "ongoing" -%}
+{%- assign done = site.data.projects | where: "status", "completed" -%}
+{%- assign all = ongoing | concat: done -%}
+{%- if all.size == 0 %}
+<p class="empty-note rise">Project highlights are coming soon.</p>
+{%- else %}
+<div class="pgrid">
+  {%- for pr in all %}
+  {%- assign is_done = false -%}{%- if pr.status == "completed" -%}{%- assign is_done = true -%}{%- endif -%}
+  <article class="panel pcard">
+    <div class="pimg{% unless pr.image %} empty{% endunless %}">
+      {%- if pr.image %}
+      <img src="{{ pr.image | relative_url }}" alt="" loading="lazy" decoding="async">
+      {%- else %}
+      <span aria-hidden="true">{{ pr.title | slice: 0 }}</span>
+      {%- endif %}
+    </div>
+    <div class="pbody">
+      <span class="status{% if is_done %} done{% endif %}"><i></i>{% if is_done %}{{ pr.stage | default: "Completed" }}{% else %}{{ pr.stage | default: "In progress" }}{% endif %}</span>
+      <h3>{% if pr.url %}<a href="{{ pr.url }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
+      {%- if pr.period or pr.lead or pr.partners %}
+      <p class="pmeta">{{ pr.period }}{% if pr.period and pr.lead %} · {% endif %}{{ pr.lead }}{% if pr.partners %}{% if pr.period or pr.lead %} · {% endif %}with {{ pr.partners }}{% endif %}</p>
+      {%- endif %}
+      {%- if pr.description %}
+      <p class="pdesc">{{ pr.description }}</p>
+      <button type="button" class="pmore" hidden>More</button>
+      {%- endif %}
+      {%- if pr.tags.size > 0 or pr.url %}
+      <div class="pfoot">
+        {%- if pr.tags.size > 0 %}<div class="ptags">{% for t in pr.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+        {%- if pr.url %}
+        {%- assign own = false -%}
+        {%- unless pr.url contains "://" -%}{%- assign own = true -%}{%- endunless -%}
+        {%- if pr.url contains "cita.unitar.my" -%}{%- assign own = true -%}{%- endif -%}
+        {%- if own %}
+        <a class="plink" href="{{ pr.url | relative_url }}">Open {{ pr.title | truncatewords: 3 }} <span aria-hidden="true">→</span></a>
+        {%- else %}
+        {%- assign host = pr.url | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first -%}
+        <a class="plink" href="{{ pr.url }}" target="_blank" rel="noopener">Visit {{ host }} <span aria-hidden="true">↗</span></a>
+        {%- endif %}
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </article>
+  {%- endfor %}
+</div>
+{%- endif %}

@@ -11,3 +11,7 @@ _site/
 .bundle/
 vendor/
 Gemfile.lock
+
+# Telegram bot secrets / venv
+.env
+tools/telegram-bot/.venv/
