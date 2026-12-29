@@ -1,0 +1,109 @@
+---
+layout: default
+title: Centre for Innovation and Technology Adoption
+subtitle: CITA
+---
+
+<meta name="algolia-site-verification"  content="19A6BDDD1FB6B41F" />
+
+<!-- Hero Section with Background Video -->
+<div class="hero-container">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="{{ '/assets/videos/cita-video.mp4' | relative_url }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1 class="hero-title">CITA</h1>
+      <p class="hero-subtitle">Center for Innocation and Technology Adoption</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.5); /* semi-transparent dark overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.hero-content {
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  animation: slideInUp 0.8s ease-out;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  animation: slideInUp 1.2s ease-out;
+}
+
+.hero-button {
+  background-color: #ffffff;
+  color: #222;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  animation: slideInUp 1.5s ease-out;
+}
+
+.hero-button:hover {
+  background-color: #ffcc00;
+  color: #000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Text */
+@media (max-width: 768px) {
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+}
+</style>
+

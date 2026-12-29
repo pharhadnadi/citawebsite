@@ -1,0 +1,31 @@
+{%- comment -%}
+  Everyone in this order: Patron, advisory board, Head, team members & fellows.
+  Values match the Telegram bot's choices: position Head / Member / Research Fellow,
+  group Patron / Advisors.
+{%- endcomment -%}
+{%- assign heads = site.members | where: "position", "Head" | sort: "sortid", "last" -%}
+{%- assign members = site.members | where_exp: "m", "m.position != 'Head' and m.position != 'Research Fellow'" | sort: "sortid", "last" -%}
+{%- assign fellows = site.members | where: "position", "Research Fellow" | sort: "sortid", "last" -%}
+{%- assign team = members | concat: fellows -%}
+{%- assign patrons = site.advisors | where: "group", "Patron" | sort: "sortid", "last" -%}
+{%- assign advisors = site.advisors | where_exp: "a", "a.group != 'Patron'" | sort: "sortid", "last" -%}
+
+{%- if patrons.size > 0 %}
+<div class="rowhead"><h3><span class="grad">Patron</span></h3></div>
+{% include people-group.html items=patrons noun="patrons" %}
+{%- endif %}
+
+{%- if advisors.size > 0 %}
+<div class="rowhead"><h3>Advisory <span class="grad">board</span></h3><span class="count">{{ advisors.size }} {% if advisors.size == 1 %}advisor{% else %}advisors{% endif %}</span></div>
+{% include people-group.html items=advisors noun="advisors" %}
+{%- endif %}
+
+{%- if heads.size > 0 %}
+<div class="rowhead"><h3>Head <span class="grad">of CITA</span></h3></div>
+{% include people-group.html items=heads noun="people" %}
+{%- endif %}
+
+{%- if team.size > 0 %}
+<div class="rowhead"><h3>Members &amp; <span class="grad">fellows</span></h3><span class="count">{{ team.size }} {% if team.size == 1 %}person{% else %}people{% endif %}</span></div>
+{% include people-group.html items=team noun="people" %}
+{%- endif %}

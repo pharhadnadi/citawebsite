@@ -1,0 +1,15 @@
+[Unit]
+Description=CITA website Telegram bot
+After=network-online.target ollama.service docker.service
+Wants=network-online.target
+
+[Service]
+User=cita
+WorkingDirectory=/home/cita/citawebsite/tools/telegram-bot
+EnvironmentFile=/etc/cita-bot/env
+ExecStart=/home/cita/cita-bot-venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

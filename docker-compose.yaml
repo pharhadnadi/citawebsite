@@ -1,7 +1,74 @@
-version: '3.8'
+# CITA website + Telegram bot + local LLM.
+#
+#   docker compose up -d --build                                # everything (first start)
+#   docker compose build site && docker compose run --rm site   # publish the website again
+#                                                               # (the bot does this itself,
+#                                                               # also when files are copied in)
+#
+# The fixed project name keeps the bot's rebuilds pointed at the same containers.
+# Machine-specific values (CITA_UID, CITA_GID, DOCKER_GID) go in a .env file next to
+# this one; see tools/telegram-bot/README.md. Bot secrets live in /etc/cita-bot/env.
+name: citawebsite
+
 services:
+  # nginx, serving the live release from the "site" volume. Content changes never restart
+  # it, so the website stays up while it is rebuilt.
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: dockerfile   # lower-case name; must be explicit for the bot's builder
+      target: web
     ports:
       - "4000:80"
+    volumes:
+      - site:/srv/site:ro
     restart: always
+
+  # One-shot job: builds the website with Jekyll and switches "web" over to the new build
+  # in one atomic step. The bot runs it after every change; by hand:
+  #   docker compose build site && docker compose run --rm site
+  site:
+    build:
+      context: .
+      dockerfile: dockerfile
+      target: release
+    volumes:
+      - site:/srv/site
+    restart: "no"
+
+  # Local LLM, only reachable by the bot (no ports published).
+  ollama:
+    image: ollama/ollama:0.35.1
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m   # 16 GB RAM: keep the model loaded longer, so the AI answers without a reload
+      OLLAMA_NUM_PARALLEL: "1"
+    restart: unless-stopped
+
+  bot:
+    build: ./tools/telegram-bot
+    env_file:
+      - path: /etc/cita-bot/env
+        required: false
+    environment:
+      REPO_DIR: /repo
+      OLLAMA_URL: http://ollama:11434
+    # Runs as the owner of the repo so its commits keep the right file ownership, and
+    # joins the docker group to rebuild the website. Note: Docker socket access is
+    # effectively root on the host, which is why only ALLOWED_USER_IDS can use the bot.
+    user: "${CITA_UID:?missing - create .env, see tools/telegram-bot/README.md}:${CITA_GID:?missing - create .env}"
+    group_add:
+      - "${DOCKER_GID:?missing - create .env}"
+    volumes:
+      - .:/repo
+      - /var/run/docker.sock:/var/run/docker.sock
+      - botdata:/data
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  site:
+  ollama:
+  botdata:

@@ -1,12 +1,35 @@
 - name: Farhad Nadi
   title: Head of CITA
-  image: /assets/images/citalogo.png
-  url: /members/m1/
+  image: /assets/images/FarhadNadi2023.png
+  url: /members/FarhadNadi/
   bio: Farhad is the principal investigator of the lab. His research focuses on Data science, IoT, and optimization.
 
-- name: Jane Smith
-  title: Postdoctoral Researcher
-  image: /assets/images/citalogo.png
-  url: /members/m2/
-  bio: Jane is a postdoctoral researcher studying genetics and evolution.
+- name: Hasanul Fahmi Zuhri
+  title: Member
+  image: /assets/images/Fahmi-removebg-preview.png
+  url: /members/HasanulFahmiZuhri/
+  bio: Fahmi is an active research member of the CITA
 
+- name: Mehdi Samieiyeganeh
+  title: Member
+  image: /assets/images/Mehdi-removebg-preview.png
+  url: /members/MehdiSamieyeganeh/
+  bio: Mehdi is an active research member of the CITA
+
+- name: Tahir Mehmood
+  title: Member
+  image: /assets/images/tahir.jpg
+  url: /members/TahirMehmood/
+  bio: Tahir is an active research member of the CITA
+
+- name: Umar Farooq Khattak
+  title: Member
+  image: /assets/images/umar-removebg-preview.png
+  url: /members/UmarFarooqKhattak/
+  bio: Umar is an active research member of the CITA
+
+- name: Danny Ngo Lung Yao
+  title: Member
+  image: /assets/images/Danny-removebg-preview.png
+  url: /members/DannyNgoLungYao/
+  bio: Danny is an active research member of the CITA

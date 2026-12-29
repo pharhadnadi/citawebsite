@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{%- assign cat = page.categories | first | default: "news" | downcase -%}
+{%- if cat == "cita" -%}{%- assign label = "CITA News" -%}{%- assign v = "" -%}
+{%- elsif cat == "tutorial" -%}{%- assign label = "Tutorial" -%}{%- assign v = " v" -%}
+{%- else -%}{%- assign label = "General News" -%}{%- assign v = " v" -%}{%- endif -%}
+{%- assign words = content | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+{%- assign share_url = page.url | absolute_url | url_encode -%}
+{%- assign share_title = page.title | url_encode -%}
+<article class="post">
+  <header class="page-head post-head">
+    <a class="back" href="{{ '/news/' | relative_url }}">← All news</a>
+    <div class="meta-row">
+      <span class="badge{{ v }}">{{ label }}</span>
+      <span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time></span>
+      <span>{{ mins }} min read</span>
+    </div>
+    <h1>{{ page.title }}</h1>
+    {%- if page.subtitle %}<p class="standfirst">{{ page.subtitle }}</p>{% endif %}
+  </header>
+
+  {%- comment -%} Older posts put the cover inside the text as well; only show it once. {%- endcomment -%}
+  {%- if page.image -%}{%- unless content contains page.image %}
+  <figure class="post-cover"><img src="{{ page.image | relative_url }}" alt="" fetchpriority="high"></figure>
+  {%- endunless -%}{%- endif %}
+
+  <div class="post-body">
+    <div class="prose article">
+      {{ content }}
+    </div>
+
+    <aside class="post-aside">
+      <nav class="aside-card toc" aria-label="On this page" hidden>
+        <span class="tag">On this page</span>
+        <ol></ol>
+      </nav>
+      {%- if page.tags.size > 0 %}
+      <div class="aside-card">
+        <span class="tag">Topics</span>
+        <div class="post-tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</div>
+      </div>
+      {%- endif %}
+      <div class="aside-card share">
+        <span class="tag">Share</span>
+        <div class="share-row">
+          <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">Copy link</button>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?url={{ share_url }}&amp;text={{ share_title }}" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  {% include post-gallery.html %}
+
+  {%- if page.previous or page.next %}
+  <nav class="pager" aria-label="More posts">
+    {%- if page.previous %}
+    <a class="panel prev" href="{{ page.previous.url | relative_url }}"><span><span class="tag">← Older</span><b>{{ page.previous.title }}</b></span></a>
+    {%- else %}<span></span>{%- endif %}
+    {%- if page.next %}
+    <a class="panel next" href="{{ page.next.url | relative_url }}"><span><span class="tag">Newer →</span><b>{{ page.next.title }}</b></span></a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>
+
+{%- assign more = site.posts | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.categories contains 'cita' or p.categories contains 'news' or p.categories contains 'tutorial'" -%}
+{%- if more.size > 0 %}
+<section class="section more-news">
+  <div class="rowhead"><h3>More <span class="grad">news</span></h3></div>
+  <div class="cards news">
+    {%- for post in more limit: 3 %}
+    {% include story-card.html post=post %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}

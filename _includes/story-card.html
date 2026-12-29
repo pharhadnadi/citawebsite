@@ -1,0 +1,21 @@
+{%- comment -%} News card. include.post = a post; include.excerpt = true to show a short summary. {%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign cat = post.categories | first | default: "news" | downcase -%}
+{%- if cat == "cita" -%}{%- assign label = "CITA News" -%}{%- assign v = "" -%}
+{%- elsif cat == "tutorial" -%}{%- assign label = "Tutorial" -%}{%- assign v = " v" -%}
+{%- else -%}{%- assign label = "General News" -%}{%- assign v = " v" -%}{%- endif -%}
+<a class="panel story" href="{{ post.url | relative_url }}" data-cat="{{ cat }}">
+  {%- if post.image %}
+  <div class="img"><img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async"></div>
+  {%- else %}
+  <div class="img empty"><span>CITA</span></div>
+  {%- endif %}
+  <div class="txt">
+    <div class="kick"><span class="badge{{ v }}">{{ label }}</span><span class="date">{{ post.date | date: "%d %b %Y" | upcase }}</span></div>
+    <h4>{{ post.title }}</h4>
+    {%- if include.excerpt %}
+    {%- assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 26 -%}
+    {%- if summary != "" %}<p>{{ summary }}</p>{% endif %}
+    {%- endif %}
+  </div>
+</a>

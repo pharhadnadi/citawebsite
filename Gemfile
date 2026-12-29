@@ -17,3 +17,5 @@ gem 'kramdown-parser-gfm'
 gem 'ostruct'
 gem 'fiddle'
 gem 'faraday-retry'
+
+gem "bigdecimal", "~> 4.1"
